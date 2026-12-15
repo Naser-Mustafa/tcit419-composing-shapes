@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ورشة بَنّاء 3D</title>
+<meta name="description" content="ورشة ثلاثية الأبعاد: اختر وصنّف ورتّب القطع بالنقر أو بالنظر في نظارة الواقع الافتراضي">
+<meta name="theme-color" content="#2563EB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" data-fonts href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="vr.css">
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+</head>
+<body>
+<div id="intro" class="vr-intro" role="dialog" aria-labelledby="i-title">
+  <div class="vr-card">
+    <span class="emoji big" id="i-emoji" aria-hidden="true">👷</span>
+    <p class="kicker" id="i-kicker"></p>
+    <h1 class="h1" id="i-title"></h1>
+    <p class="lead" id="i-lead"></p>
+    <ol class="how" id="i-how"></ol>
+    <button class="btn block" id="go" type="button">ادخل الورشة <span aria-hidden="true">←</span></button>
+    <p class="vr-note" id="i-note">تعمل على الجوال والحاسب بالنقر والتحريك، وفي نظارة الواقع الافتراضي بالنظر أو بذراع التحكم.</p>
+  </div>
+</div>
+<button class="icon-btn vr-mute" id="mute" type="button"></button>
+<p id="sr-say" class="sr-only" aria-live="polite"></p>
+
+<a-scene id="scene" cursor="rayOrigin: mouse" raycaster="objects: .clickable; far: 20"
+         renderer="colorManagement: true; antialias: true" vr-mode-ui="enabled: true" loading-screen="enabled: false" background="color: #bfe3ff">
+  <a-entity id="world"></a-entity>
+  <a-entity id="rig" position="0 0 0">
+    <a-entity id="cam" camera="fov: 80" rotation="-14 0 0" look-controls="reverseMouseDrag: false" wasd-controls="enabled: false" position="0 1.6 0">
+      <a-entity id="gaze" visible="false" position="0 0 -1" cursor="fuse: true; fuseTimeout: 1400"
+                raycaster="objects: .clickable; far: 20; enabled: false"
+                geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02" material="color: #FFB020; shader: flat"></a-entity>
+    </a-entity>
+    <a-entity id="hand" laser-controls="hand: right" raycaster="objects: .clickable; far: 20"></a-entity>
+  </a-entity>
+</a-scene>
+<noscript><p class="noscript">تحتاج الورشة إلى تشغيل JavaScript في المتصفح.</p></noscript>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="vr.js"></script>
+</body>
+</html>

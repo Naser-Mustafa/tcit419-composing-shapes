@@ -446,8 +446,8 @@ window.SITE = {
         "ok": false
        },
        {
-        "label": "مثلث",
-        "emoji": "🔺",
+        "label": "شراع القارب",
+        "emoji": "⛵",
         "ok": true
        },
        {
@@ -649,6 +649,7 @@ window.SITE = {
       "shuffle": false
      }
     ],
+    "panels": ["img/pano_st1.jpg", "img/pano_st2.jpg", "img/pano_st3.jpg", "img/pano_st4.jpg", "img/pano_st5.jpg"],
     "environment": "preset: default; seed: 7; skyType: atmosphere; sunPosition: 0.35 1 -0.55; horizonColor: #DCEBFF; ground: flat; groundTexture: squares; groundColor: #8F5E26; groundColor2: #B98A4E; dressing: cubes; dressingAmount: 24; dressingColor: #2F6FED; dressingScale: 2; dressingVariance: 1 3 1; dressingOnPlayArea: 0; playArea: 1; lighting: distant; shadow: false; fog: 0.3; grid: none; flatShading: true"
    }
   },

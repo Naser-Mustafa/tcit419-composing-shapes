@@ -129,7 +129,24 @@
     scene.setAttribute("cursor", "rayOrigin: mouse; fuse: false");
     scene.setAttribute("raycaster", "objects: .hit; far: 40");
     scene.setAttribute("background", "color: " + C.bg);
-    if (AFRAME.components.environment) {
+    if (A.panels && A.panels.length === total) {
+      // five painted views (one per station) joined into a ring around the viewer; each covers 360/total degrees
+      var HR = 12, PH = 7.2, top = EYE + 0.58 * PH, arc = 360 / total;
+      var amb = document.createElement("a-entity"); amb.setAttribute("light", "type: ambient; color: #ffffff; intensity: 1"); scene.appendChild(amb);
+      var gnd = document.createElement("a-circle"); gnd.setAttribute("radius", HR + 4); gnd.setAttribute("rotation", "-90 0 0");
+      var tc = document.createElement("canvas"); tc.width = tc.height = 128; var tg = tc.getContext("2d");
+      tg.fillStyle = "#F1E1BC"; tg.fillRect(0, 0, 128, 128); tg.fillStyle = "#EBBFA0"; tg.fillRect(0, 0, 64, 64); tg.fillRect(64, 64, 64, 64);
+      tg.fillStyle = "#F4DDB0"; tg.fillRect(64, 0, 64, 64); tg.strokeStyle = "rgba(160,120,80,.35)"; tg.lineWidth = 2; tg.strokeRect(0, 0, 128, 128); tg.strokeRect(0, 0, 64, 64); tg.strokeRect(64, 64, 64, 64);
+      gnd.setAttribute("material", { shader: "flat", src: tc, repeat: "12 12" }); scene.appendChild(gnd);
+      var skyc = document.createElement("a-sky"); skyc.setAttribute("color", "#8EC5F0"); scene.appendChild(skyc);
+      A.panels.forEach(function (src, k) {
+        var seg = document.createElement("a-entity"), c = 180 + k * arc;
+        seg.setAttribute("geometry", "primitive: cylinder; radius: " + HR + "; height: " + PH + "; openEnded: true; thetaStart: " + (c - arc / 2) + "; thetaLength: " + arc + "; segmentsRadial: 24");
+        seg.setAttribute("material", "src: url(" + src + "); side: back; shader: flat");
+        seg.setAttribute("position", "0 " + (top - PH / 2) + " 0");
+        scene.appendChild(seg);
+      });
+    } else if (AFRAME.components.environment) {
       var env = document.createElement("a-entity"); env.setAttribute("environment", envAttr()); scene.appendChild(env);
     } else {
       var light = document.createElement("a-entity"); light.setAttribute("light", "type: hemisphere; color: #ffffff; groundColor: " + C.bg); scene.appendChild(light);

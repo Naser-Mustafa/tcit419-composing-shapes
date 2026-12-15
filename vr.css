@@ -1,0 +1,10 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe3ff}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vr-intro{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,40,90,.55);overflow:auto}
+.vr-intro[hidden]{display:none}
+.vr-card{max-width:520px;width:100%;background:#fff;border-radius:22px;padding:22px 22px 18px;box-shadow:0 18px 50px rgba(0,0,0,.3);text-align:center}
+.vr-card .big{font-size:56px;display:block}
+.vr-card .how{text-align:right;margin:10px 0 14px;padding-inline-start:22px;line-height:1.8}
+.vr-note{font-size:13px;color:#4b5b73;margin:10px 0 0}
+.vr-mute{position:fixed;top:10px;inset-inline-start:10px;z-index:10}
+.noscript{position:fixed;inset:0;z-index:30;background:#fff;padding:24px}

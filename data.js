@@ -419,7 +419,7 @@ window.SITE = {
    "activity": {
     "title": "ورشة بَنّاء: صندوق القطع",
     "tech": "game",
-    "tech_label": "التلعيب (Gamification)",
+    "tech_label": "الواقع الافتراضي (VR) مع التلعيب",
     "levels": [
      {
       "type": "choose",
